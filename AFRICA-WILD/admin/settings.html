@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sozlamalar — AFRICA WILD Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="../index.html" class="logo">AFRICA WILD<span>ADMIN PANEL</span></a>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="animals.html">🦁 Hayvonlar</a></li>
+        <li><a href="categories.html">📂 Kategoriyalar</a></li>
+        <li><a href="articles.html">📝 Maqolalar</a></li>
+        <li><a href="quiz.html">❓ Testlar</a></li>
+        <li><a href="settings.html" class="active">⚙️ Sozlamalar</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Chiqish</a></li>
+      </ul>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Sozlamalar</h1>
+        <button class="hamburger" id="adminMenuBtn">☰</button>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:600px;">
+        <form id="settingsForm">
+          <div class="form-group"><label>Sayt nomi</label><input type="text" id="sSiteName" value="AFRICA WILD"></div>
+          <div class="form-group"><label>Logotip matni</label><input type="text" id="sLogo" value="AFRICA WILD"></div>
+          <div class="form-group"><label>Hero banner rasm URL</label><input type="text" id="sHeroImage" value=""></div>
+          <div class="form-group"><label>Til (default)</label>
+            <select id="sLang"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select>
+          </div>
+          <div class="form-group"><label>Tema (default)</label>
+            <select id="sTheme"><option value="dark">Dark</option><option value="light">Light</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    requireAdmin();
+    const settings = JSON.parse(localStorage.getItem('aw_settings') || '{}');
+    document.getElementById('sSiteName').value = settings.siteName || 'AFRICA WILD';
+    document.getElementById('sLogo').value = settings.logo || 'AFRICA WILD';
+    document.getElementById('sHeroImage').value = settings.heroImage || '';
+    document.getElementById('sLang').value = settings.lang || 'uz';
+    document.getElementById('sTheme').value = settings.theme || 'dark';
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        siteName: document.getElementById('sSiteName').value,
+        logo: document.getElementById('sLogo').value,
+        heroImage: document.getElementById('sHeroImage').value,
+        lang: document.getElementById('sLang').value,
+        theme: document.getElementById('sTheme').value
+      };
+      localStorage.setItem('aw_settings', JSON.stringify(data));
+      setLanguage(data.lang);
+      document.documentElement.setAttribute('data-theme', data.theme);
+      localStorage.setItem('aw_theme', data.theme);
+      showToast(t('toast_saved'));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); adminLogout(); });
+    document.getElementById('adminMenuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  </script>
+</body>
+</html>

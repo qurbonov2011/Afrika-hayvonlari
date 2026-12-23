@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayvonlar — AFRICA WILD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect">
+          <option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option>
+        </select>
+        <button class="theme-btn" id="themeBtn">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:100px;padding-bottom:60px;">
+    <div class="section-header">
+      <div>
+        <h2>Afrika <span>hayvonlari</span></h2>
+        <p>Barcha hayvonlar katalogi — qidiruv va filtrlash</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" data-i18n="search_placeholder" placeholder="Hayvon nomini qidiring...">
+      <select id="catFilter">
+        <option value="" data-i18n="filter_all">Barchasi</option>
+      </select>
+      <select id="habFilter">
+        <option value="" data-i18n="filter_all">Barchasi</option>
+        <option value="savanna">Savanna</option>
+        <option value="river">Daryo/ko'l</option>
+        <option value="desert">Cho'l</option>
+      </select>
+      <select id="dietFilter">
+        <option value="" data-i18n="filter_all">Barchasi</option>
+        <option value="Yirtqich">Yirtqich</option>
+        <option value="O'txo'r">O'txo'r</option>
+        <option value="Hasharotxo'r">Hasharotxo'r</option>
+      </select>
+      <select id="statusFilter">
+        <option value="" data-i18n="filter_all">Barchasi</option>
+        <option value="CR">CR</option>
+        <option value="EN">EN</option>
+        <option value="VU">VU</option>
+        <option value="NT">NT</option>
+        <option value="LC">LC</option>
+      </select>
+      <select id="sortSelect">
+        <option value="az" data-i18n="sort_az">A-Z</option>
+        <option value="speed" data-i18n="sort_speed">Tezlik</option>
+        <option value="za">Z-A</option>
+      </select>
+    </div>
+
+    <div class="animals-grid" id="animalsGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">© 2025 AFRICA WILD</div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/animals.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    (async () => {
+      await loadAnimals();
+      await loadCategories();
+      // Kategoriya filtri
+      const catFilter = document.getElementById('catFilter');
+      allCategories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name_uz;
+        catFilter.appendChild(opt);
+      });
+      initSearch();
+    })();
+  </script>
+</body>
+</html>

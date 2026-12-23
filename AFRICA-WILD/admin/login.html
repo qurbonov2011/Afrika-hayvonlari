@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin kirish — AFRICA WILD</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-login">
+    <div class="admin-login-card">
+      <h2>AFRICA WILD</h2>
+      <p data-i18n="admin_login_desc">Boshqaruv paneliga kirish uchun login va parolni kiriting</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label data-i18n="admin_username">Login</label>
+          <input type="text" id="username" placeholder="admin" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label data-i18n="admin_password">Parol</label>
+          <input type="password" id="password" placeholder="admin123" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="admin_enter">Kirish</button>
+        <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:16px;" data-i18n="admin_demo">Demo: admin / admin123</p>
+      </form>
+    </div>
+  </div>
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if (adminLogin(u, p)) {
+        showToast(t('toast_login_ok'));
+        setTimeout(() => location.href = 'dashboard.html', 600);
+      } else {
+        showToast(t('toast_login_error'));
+      }
+    });
+  </script>
+</body>
+</html>

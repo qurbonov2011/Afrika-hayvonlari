@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategoriyalar — AFRICA WILD Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="../index.html" class="logo">AFRICA WILD<span>ADMIN PANEL</span></a>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="animals.html">🦁 Hayvonlar</a></li>
+        <li><a href="categories.html" class="active">📂 Kategoriyalar</a></li>
+        <li><a href="articles.html">📝 Maqolalar</a></li>
+        <li><a href="quiz.html">❓ Testlar</a></li>
+        <li><a href="settings.html">⚙️ Sozlamalar</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Chiqish</a></li>
+      </ul>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Kategoriyalar</h1>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="addCatBtn">+ Yangi kategoriya</button>
+          <button class="hamburger" id="adminMenuBtn">☰</button>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Icon</th><th>O'zbekcha</th><th>Inglizcha</th><th>Amallar</th></tr></thead>
+        <tbody id="catsTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="catModal">
+    <div class="modal">
+      <h2 id="catModalTitle">Yangi kategoriya</h2>
+      <form id="catForm">
+        <input type="hidden" id="catId">
+        <div class="form-group"><label>Icon (emoji)</label><input type="text" id="cIcon" placeholder="🦁"></div>
+        <div class="form-group"><label>O'zbekcha nomi</label><input type="text" id="cNameUz" required></div>
+        <div class="form-group"><label>Inglizcha nomi</label><input type="text" id="cNameEn" required></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="cancelCat">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    requireAdmin();
+    function getCats() { return JSON.parse(localStorage.getItem('aw_categories') || '[]'); }
+    function saveCats(list) { localStorage.setItem('aw_categories', JSON.stringify(list)); }
+
+    async function init() {
+      try {
+        const res = await fetch('../data/categories.json');
+        const data = await res.json();
+        if (!localStorage.getItem('aw_categories')) saveCats(data);
+      } catch (e) {}
+      render();
+    }
+
+    function render() {
+      const cats = getCats();
+      document.getElementById('catsTable').innerHTML = cats.map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td style="font-size:1.4rem;">${c.icon}</td>
+          <td>${c.name_uz}</td>
+          <td>${c.name_en}</td>
+          <td>
+            <div class="table-actions">
+              <button class="icon-btn" data-edit="${c.id}">✏️</button>
+              <button class="icon-btn danger" data-del="${c.id}">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => openModal(btn.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        if (confirm('O\'chirishni tasdiqlaysizmi?')) {
+          const cats = getCats().filter(c => c.id !== btn.dataset.del);
+          saveCats(cats);
+          render();
+          showToast(t('toast_deleted'));
+        }
+      }));
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById('catModal');
+      if (id) {
+        const c = getCats().find(x => x.id === id);
+        document.getElementById('catModalTitle').textContent = 'Tahrirlash';
+        document.getElementById('catId').value = c.id;
+        document.getElementById('cIcon').value = c.icon;
+        document.getElementById('cNameUz').value = c.name_uz;
+        document.getElementById('cNameEn').value = c.name_en;
+      } else {
+        document.getElementById('catModalTitle').textContent = 'Yangi kategoriya';
+        document.getElementById('catForm').reset();
+        document.getElementById('catId').value = '';
+      }
+      modal.classList.add('show');
+    }
+
+    document.getElementById('addCatBtn').addEventListener('click', () => openModal(null));
+    document.getElementById('cancelCat').addEventListener('click', () => document.getElementById('catModal').classList.remove('show'));
+    document.getElementById('catForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('catId').value;
+      const cats = getCats();
+      const data = {
+        id: id || document.getElementById('cNameEn').value.toLowerCase().replace(/\s+/g, '-'),
+        icon: document.getElementById('cIcon').value || '🐾',
+        name_uz: document.getElementById('cNameUz').value,
+        name_en: document.getElementById('cNameEn').value
+      };
+      if (id) {
+        const idx = cats.findIndex(c => c.id === id);
+        if (idx > -1) cats[idx] = data;
+      } else {
+        cats.push(data);
+      }
+      saveCats(cats);
+      document.getElementById('catModal').classList.remove('show');
+      render();
+      showToast(t('toast_saved'));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); adminLogout(); });
+    document.getElementById('adminMenuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    init();
+  </script>
+</body>
+</html>

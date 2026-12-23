@@ -1,0 +1,64 @@
+
+[
+  {
+    "id": 1,
+    "question": "Qaysi hayvon quruqlikda eng tez yuguradi?",
+    "options": ["Sher", "Gepard", "Zebra", "Antilopa"],
+    "correct": 1,
+    "image": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400"
+  },
+  {
+    "id": 2,
+    "question": "Afrika filining homiladorlik davri qancha?",
+    "options": ["12 oy", "18 oy", "22 oy", "30 oy"],
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "question": "Qaysi hayvon jamoaviy ov qilish bilan mashhur?",
+    "options": ["Leopard", "Sher", "Karkidon", "Jirafa"],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Nil timsohi qayerda yashaydi?",
+    "options": ["Cho'lda", "Daryolar va ko'llarda", "Tog'larda", "O'rmonlarda"],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Qaysi hayvon IUCN Red List bo'yicha 'CR' (Critically Endangered) maqomida?",
+    "options": ["Afrika fili", "Karkidon", "Zebra", "Jirafa"],
+    "correct": 1
+  },
+  {
+    "id": 6,
+    "question": "Afrika tuyaqushining tezligi qancha?",
+    "options": ["30 km/soat", "50 km/soat", "70 km/soat", "100 km/soat"],
+    "correct": 2
+  },
+  {
+    "id": 7,
+    "question": "Qaysi hayvon suvda pistirma qilib ov qiladi?",
+    "options": ["Sher", "Nil timsohi", "Gepard", "Leopard"],
+    "correct": 1
+  },
+  {
+    "id": 8,
+    "question": "Sirtlon qanday ov qiladi?",
+    "options": ["Yolg'iz", "Jamoaviy", "Faqat tunda", "Faqat suvda"],
+    "correct": 1
+  },
+  {
+    "id": 9,
+    "question": "Qaysi hayvon eng baland?",
+    "options": ["Afrika fili", "Jirafa", "Tuyaqush", "Karkidon"],
+    "correct": 1
+  },
+  {
+    "id": 10,
+    "question": "Gepard qancha vaqt eng yuqori tezlikda yugura oladi?",
+    "options": ["10 soniya", "30 soniya", "1 daqiqa", "5 daqiqa"],
+    "correct": 1
+  }
+]

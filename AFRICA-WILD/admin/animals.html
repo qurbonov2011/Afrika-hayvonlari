@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayvonlar boshqaruvi — AFRICA WILD Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="../index.html" class="logo">AFRICA WILD<span>ADMIN PANEL</span></a>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="animals.html" class="active">🦁 Hayvonlar</a></li>
+        <li><a href="categories.html">📂 Kategoriyalar</a></li>
+        <li><a href="articles.html">📝 Maqolalar</a></li>
+        <li><a href="quiz.html">❓ Testlar</a></li>
+        <li><a href="settings.html">⚙️ Sozlamalar</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Chiqish</a></li>
+      </ul>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Hayvonlar</h1>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="addAnimalBtn">+ Yangi hayvon</button>
+          <button class="hamburger" id="adminMenuBtn">☰</button>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Rasm</th><th>O'zbekcha nomi</th><th>Ilmiy nomi</th><th>Kategoriya</th><th>Tezlik</th><th>Maqom</th><th>Amallar</th></tr>
+        </thead>
+        <tbody id="animalsTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="animalModal">
+    <div class="modal">
+      <h2 id="modalTitle">Yangi hayvon</h2>
+      <form id="animalForm">
+        <input type="hidden" id="animalId">
+        <div class="form-group"><label>O'zbekcha nomi</label><input type="text" id="fNameUz" required></div>
+        <div class="form-group"><label>Inglizcha nomi</label><input type="text" id="fNameEn" required></div>
+        <div class="form-group"><label>Ilmiy nomi</label><input type="text" id="fScientific"></div>
+        <div class="form-group"><label>Kategoriya</label><select id="fCategory"></select></div>
+        <div class="form-group"><label>Yashash hududi</label><input type="text" id="fRegion"></div>
+        <div class="form-group"><label>Rasm URL</label><input type="text" id="fImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Tavsif</label><textarea id="fDescription" rows="3"></textarea></div>
+        <div class="form-group"><label>Tezlik (km/soat)</label><input type="number" id="fSpeed"></div>
+        <div class="form-group"><label>Vazn</label><input type="text" id="fWeight"></div>
+        <div class="form-group"><label>Muhofaza maqomi</label>
+          <select id="fConservation"><option>LC</option><option>NT</option><option>VU</option><option>EN</option><option>CR</option></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="cancelModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/animals.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    requireAdmin();
+    let animals = [];
+    let categories = [];
+
+    async function init() {
+      await loadAnimals();
+      await loadCategories();
+      animals = allAnimals;
+      categories = allCategories;
+      // localStorage ga saqlash
+      saveAdminAnimals(animals);
+      render();
+      fillCategorySelect();
+    }
+
+    function render() {
+      const list = getAdminAnimals();
+      document.getElementById('animalsTable').innerHTML = list.map(a => `
+        <tr>
+          <td>${a.id}</td>
+          <td><img src="${a.image}" onerror="this.src='https://via.placeholder.com/48/1a3a15/c9a84c'"></td>
+          <td>${a.name_uz}</td>
+          <td><em>${a.scientific}</em></td>
+          <td>${a.category}</td>
+          <td>${a.speed} km/soat</td>
+          <td><span class="badge badge-accent">${a.conservation}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="icon-btn" data-edit="${a.id}">✏️</button>
+              <button class="icon-btn danger" data-del="${a.id}">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(parseInt(btn.dataset.edit)));
+      });
+      document.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (confirm('O\'chirishni tasdiqlaysizmi?')) {
+            deleteAnimal(parseInt(btn.dataset.del));
+            render();
+            showToast(t('toast_deleted'));
+          }
+        });
+      });
+    }
+
+    function fillCategorySelect() {
+      const sel = document.getElementById('fCategory');
+      sel.innerHTML = categories.map(c => `<option value="${c.id}">${c.name_uz}</option>`).join('');
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById('animalModal');
+      const title = document.getElementById('modalTitle');
+      if (id) {
+        const a = getAdminAnimals().find(x => x.id === id);
+        title.textContent = 'Hayvonni tahrirlash';
+        document.getElementById('animalId').value = a.id;
+        document.getElementById('fNameUz').value = a.name_uz || '';
+        document.getElementById('fNameEn').value = a.name_en || '';
+        document.getElementById('fScientific').value = a.scientific || '';
+        document.getElementById('fCategory').value = a.category || 'predator';
+        document.getElementById('fRegion').value = a.region || '';
+        document.getElementById('fImage').value = a.image || '';
+        document.getElementById('fDescription').value = a.description || '';
+        document.getElementById('fSpeed').value = a.speed || 0;
+        document.getElementById('fWeight').value = a.weight || '';
+        document.getElementById('fConservation').value = a.conservation || 'LC';
+      } else {
+        title.textContent = 'Yangi hayvon';
+        document.getElementById('animalForm').reset();
+        document.getElementById('animalId').value = '';
+      }
+      modal.classList.add('show');
+    }
+
+    document.getElementById('addAnimalBtn').addEventListener('click', () => openModal(null));
+    document.getElementById('cancelModal').addEventListener('click', () => {
+      document.getElementById('animalModal').classList.remove('show');
+    });
+
+    document.getElementById('animalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('animalId').value;
+      const data = {
+        name_uz: document.getElementById('fNameUz').value,
+        name_en: document.getElementById('fNameEn').value,
+        scientific: document.getElementById('fScientific').value,
+        category: document.getElementById('fCategory').value,
+        region: document.getElementById('fRegion').value,
+        image: document.getElementById('fImage').value || 'https://via.placeholder.com/400x300/1a3a15/c9a84c',
+        description: document.getElementById('fDescription').value,
+        speed: parseInt(document.getElementById('fSpeed').value) || 0,
+        weight: document.getElementById('fWeight').value,
+        conservation: document.getElementById('fConservation').value,
+        conservation_text: { CR: 'Juda xavf ostida', EN: 'Xavf ostida', VU: 'Zaif', NT: 'Xavfga yaqin', LC: 'Kam xavf ostida' }[document.getElementById('fConservation').value] || ''
+      };
+      if (id) {
+        updateAnimal(parseInt(id), data);
+      } else {
+        addAnimal({ ...data, habitat: 'savanna', lifespan: '', length: '', height: '', diet: '', reproduction: '', predators: '', facts: [], population: '' });
+      }
+      document.getElementById('animalModal').classList.remove('show');
+      render();
+      showToast(t('toast_saved'));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); adminLogout(); });
+    document.getElementById('adminMenuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tezlik va kuch — AFRICA WILD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="theme-btn" id="themeBtn">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:100px;padding-bottom:60px;">
+    <div class="section-header">
+      <div>
+        <h2 data-i18n="speed_title">Tezlik va <span>kuch</span></h2>
+        <p data-i18n="speed_desc">Hayvonlarni tezlik, vazn va bo'y bo'yicha solishtiring</p>
+      </div>
+    </div>
+
+    <!-- Tezlik reytingi -->
+    <h3 style="margin:30px 0 16px;font-size:1.2rem;">🏃 Tezlik bo'yicha reyting</h3>
+    <div class="speed-grid" id="speedGrid"></div>
+
+    <!-- Solishtirish -->
+    <h3 style="margin:50px 0 16px;font-size:1.2rem;" data-i18n="speed_compare">Hayvonlarni solishtirish</h3>
+    <div class="compare-section">
+      <div class="compare-selects">
+        <select id="cmpA"></select>
+        <span style="color:var(--accent);font-weight:900;">VS</span>
+        <select id="cmpB"></select>
+      </div>
+      <div class="compare-result" id="cmpResult"></div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom">© 2025 AFRICA WILD</div></div></footer>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/animals.js"></script>
+  <script>
+    (async () => {
+      await loadAnimals();
+
+      // Tezlik reytingi
+      const sorted = [...allAnimals].sort((a, b) => b.speed - a.speed);
+      const maxSpeed = sorted[0].speed;
+      document.getElementById('speedGrid').innerHTML = sorted.map(a => `
+        <div class="speed-card reveal">
+          <h3>${a.name_uz}</h3>
+          <div class="speed-bar-wrap">
+            <div class="speed-bar" style="width:${(a.speed / maxSpeed) * 100}%"></div>
+          </div>
+          <div class="speed-value">${a.speed} <span class="speed-unit">km/soat</span></div>
+        </div>
+      `).join('');
+      initReveal();
+
+      // Solishtirish
+      const cmpA = document.getElementById('cmpA');
+      const cmpB = document.getElementById('cmpB');
+      allAnimals.forEach(a => {
+        cmpA.innerHTML += `<option value="${a.id}">${a.name_uz}</option>`;
+        cmpB.innerHTML += `<option value="${a.id}">${a.name_uz}</option>`;
+      });
+      cmpA.value = allAnimals[1]?.id || 1;
+      cmpB.value = allAnimals[0]?.id || 2;
+
+      function renderCompare() {
+        const a = getAnimalById(cmpA.value);
+        const b = getAnimalById(cmpB.value);
+        if (!a || !b) return;
+        document.getElementById('cmpResult').innerHTML = `
+          <div class="compare-side">
+            <img src="${a.image}" alt="${a.name_uz}" onerror="this.src='https://via.placeholder.com/200x140/1a3a15/c9a84c?text=${encodeURIComponent(a.name_uz)}'">
+            <h4>${a.name_uz}</h4>
+            <div class="compare-metric">${a.speed}</div>
+            <div class="compare-metric-label">km/soat</div>
+            <div class="compare-metric" style="font-size:1.2rem;">${a.weight}</div>
+            <div class="compare-metric-label">Vazn</div>
+          </div>
+          <div class="compare-vs">VS</div>
+          <div class="compare-side">
+            <img src="${b.image}" alt="${b.name_uz}" onerror="this.src='https://via.placeholder.com/200x140/1a3a15/c9a84c?text=${encodeURIComponent(b.name_uz)}'">
+            <h4>${b.name_uz}</h4>
+            <div class="compare-metric">${b.speed}</div>
+            <div class="compare-metric-label">km/soat</div>
+            <div class="compare-metric" style="font-size:1.2rem;">${b.weight}</div>
+            <div class="compare-metric-label">Vazn</div>
+          </div>
+        `;
+      }
+      cmpA.addEventListener('change', renderCompare);
+      cmpB.addEventListener('change', renderCompare);
+      renderCompare();
+    })();
+  </script>
+</body>
+</html>

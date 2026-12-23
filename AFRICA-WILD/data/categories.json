@@ -1,0 +1,6 @@
+[
+  { "id": "predator", "name_uz": "Yirtqichlar", "name_en": "Predators", "icon": "🦁" },
+  { "id": "herbivore", "name_uz": "O'txo'r hayvonlar", "name_en": "Herbivores", "icon": "🦌" },
+  { "id": "bird", "name_uz": "Qushlar", "name_en": "Birds", "icon": "🦅" },
+  { "id": "other", "name_uz": "Boshqa hayvonlar", "name_en": "Other Animals", "icon": "🐾" }
+]

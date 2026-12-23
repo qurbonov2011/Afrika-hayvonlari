@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabiiy muhit — AFRICA WILD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="theme-btn" id="themeBtn">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:100px;padding-bottom:60px;">
+    <div class="section-header">
+      <div>
+        <h2 data-i18n="habitats_title">Afrika <span>tabiiy muhiti</span></h2>
+        <p data-i18n="habitats_desc">Savannalar, o'rmonlar, cho'llar, daryolar va tog'lar</p>
+      </div>
+    </div>
+
+    <!-- Interaktiv xarita -->
+    <div class="map-container">
+      <h3 style="margin-bottom:20px;" data-i18n="habitats_map">Interaktiv Afrika xaritasi</h3>
+      <svg viewBox="0 0 400 450" style="max-width:360px;">
+        <!-- Afrika qit'asi (soddalashtirilgan) -->
+        <path class="map-region" data-region="savanna" d="M80,180 Q60,160 80,130 Q110,90 160,80 Q220,70 270,90 Q320,110 340,160 Q360,210 350,270 Q340,330 300,370 Q260,410 220,420 Q180,420 150,390 Q120,350 110,300 Q100,250 80,180 Z" fill="#2d5a27" stroke="#c9a84c" stroke-width="2"/>
+        <text x="200" y="250" fill="#c9a84c" font-size="14" text-anchor="middle" font-weight="700">AFRIKA</text>
+      </svg>
+      <div class="map-info" id="mapInfo">
+        <p style="color:var(--text-muted);">Xaritadagi hududni tanlang yoki pastdagi ekotizimlardan birini o'rganing.</p>
+      </div>
+    </div>
+
+    <!-- Ekotizimlar -->
+    <div class="habitat-grid">
+      <div class="habitat-card reveal" data-habitat="savanna">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="Savanna">
+        <div class="habitat-card-body">
+          <h3>Savannalar</h3>
+          <p><strong>Iqlim:</strong> Issiq, mavsumiy yomg'irlar. Harorat 25-35°C.</p>
+          <p><strong>O'simliklar:</strong> O'tlar, siyrak daraxtlar (akatsiya, baobab).</p>
+          <p><strong>Hayvonlar:</strong> Sher, zebra, jirafa, antilopa, fil, buyvol.</p>
+          <p><strong>Ekologik muammo:</strong> Yer degradatsiyasi, brakoninglik, iqlim o'zgarishi.</p>
+        </div>
+      </div>
+      <div class="habitat-card reveal" data-habitat="forest">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="Tropik o'rmon">
+        <div class="habitat-card-body">
+          <h3>Tropik o'rmonlar</h3>
+          <p><strong>Iqlim:</strong> Issiq va nam. Yiliga 2000+ mm yomg'ir.</p>
+          <p><strong>O'simliklar:</strong> Zich daraxtlar, lianalar, epifitlar.</p>
+          <p><strong>Hayvonlar:</strong> Gorilla, shimpanze, pavian, leopard, turli qushlar.</p>
+          <p><strong>Ekologik muammo:</strong> O'rmon kesilishi, brakonerlik.</p>
+        </div>
+      </div>
+      <div class="habitat-card reveal" data-habitat="desert">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600" alt="Cho'l">
+        <div class="habitat-card-body">
+          <h3>Cho'llar</h3>
+          <p><strong>Iqlim:</strong> Juda issiq va quruq. Harorat 40°C dan yuqori.</p>
+          <p><strong>O'simliklar:</strong> Kaktuslar, quruq o'tlar, akatsiya.</p>
+          <p><strong>Hayvonlar:</strong> Meerkat, tuyaqush, ilonlar, kaltakesaklar.</p>
+          <p><strong>Ekologik muammo:</strong> Cho'llanish, iqlim o'zgarishi.</p>
+        </div>
+      </div>
+      <div class="habitat-card reveal" data-habitat="river">
+        <img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?w=600" alt="Daryo">
+        <div class="habitat-card-body">
+          <h3>Daryolar va ko'llar</h3>
+          <p><strong>Iqlim:</strong> Nam, suv havzalari atrofida.</p>
+          <p><strong>O'simliklar:</strong> Suv o'tlari, qamishlar.</p>
+          <p><strong>Hayvonlar:</strong> Nil timsohi, begemot, baliqlar, qushlar.</p>
+          <p><strong>Ekologik muammo:</strong> Suv ifloslanishi, daryo o'zgarishi.</p>
+        </div>
+      </div>
+      <div class="habitat-card reveal" data-habitat="mountain">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Tog'">
+        <div class="habitat-card-body">
+          <h3>Tog'li hududlar</h3>
+          <p><strong>Iqlim:</strong> Salqin, balandlikka qarab o'zgaradi.</p>
+          <p><strong>O'simliklar:</strong> Alp o'tloqlari, butalar.</p>
+          <p><strong>Hayvonlar:</strong> Efiopiya bo'risi, tog' antilopalari, burgutlar.</p>
+          <p><strong>Ekologik muammo:</strong> Iiqlim o'zgarishi, yashash joylarining yo'qolishi.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom">© 2025 AFRICA WILD</div></div></footer>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script>
+    // Xarita hududlarini bosish
+    document.querySelectorAll('.map-region').forEach(reg => {
+      reg.addEventListener('click', () => {
+        document.querySelectorAll('.map-region').forEach(r => r.classList.remove('active'));
+        reg.classList.add('active');
+        const region = reg.dataset.region;
+        const info = document.getElementById('mapInfo');
+        const texts = {
+          savanna: 'Savannalar — Afrika hayvonlarining eng ko\'p yashash joyi. Sher, zebra, jirafa va boshqa ko\'plab turlar.',
+          forest: 'Tropik o\'rmonlar — zich o\'rmonlar, yuqori namlik. Turli maymunlar va qushlar yashaydi.',
+          desert: 'Cho\'llar — Sahroi Kabir va Kalahari. Maxsus moslashgan hayvonlar yashaydi.',
+          river: 'Daryolar va ko\'llar — Nil timsohi, begemot va suv qushlari yashaydi.',
+          mountain: 'Tog\'li hududlar — salqin iqlim, noyob turlar.'
+        };
+        info.innerHTML = `<p>${texts[region] || ''}</p>`;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFRICA WILD — Afrika yovvoyi olami ensiklopediyasi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect">
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="theme-btn" id="themeBtn" title="Dark/Light">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge" data-i18n="hero_badge">AFRIKA YOVVOYI OLAMI</span>
+      <h1 data-i18n="hero_title">Afrika yovvoyi olamini <em>kashf eting</em></h1>
+      <p data-i18n="hero_desc">Afrika qit'asidagi yovvoyi hayvonlar, ularning yashash muhiti, ov qilish usullari, tezligi va kuchi haqida to'liq ensiklopediya.</p>
+      <div class="hero-buttons">
+        <a href="animals.html" class="btn btn-primary" data-i18n="hero_btn_explore">Hayvonlarni o'rganish</a>
+        <a href="food-chain.html" class="btn btn-outline" data-i18n="hero_btn_foodchain">Oziq zanjiri</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="container">
+    <div class="stats-bar">
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statAnimals">0</div>
+        <div class="stat-label" data-i18n="stats_animals">Hayvon turlari</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statCats">0</div>
+        <div class="stat-label" data-i18n="stats_categories">Kategoriyalar</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statRed">0</div>
+        <div class="stat-label" data-i18n="stats_redlist">Qizil kitobda</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">200+</div>
+        <div class="stat-label" data-i18n="stats_facts">Qiziqarli faktlar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mashhur hayvonlar -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 data-i18n="section_popular">Mashhur <span>hayvonlar</span></h2>
+          <p data-i18n="section_popular_desc">Eng ko'p qidirilgan va mashhur Afrika hayvonlari</p>
+        </div>
+        <a href="animals.html" class="btn btn-outline btn-sm" data-i18n="view_all">Barchasini ko'rish</a>
+      </div>
+      <div class="animals-grid" id="popularGrid"></div>
+    </div>
+  </section>
+
+  <!-- Noyob hayvonlar -->
+  <section class="section" style="background: rgba(201,168,76,0.03);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2 data-i18n="section_rare">Noyob <span>hayvonlar</span></h2>
+          <p data-i18n="section_rare_desc">Kam uchraydigan va yo'qolib borayotgan turlar</p>
+        </div>
+        <a href="red-list.html" class="btn btn-outline btn-sm" data-i18n="view_all">Barchasini ko'rish</a>
+      </div>
+      <div class="animals-grid" id="rareGrid"></div>
+    </div>
+  </section>
+
+  <!-- Afrika tabiati haqida qisqacha -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <h2>Afrika <span>tabiati</span></h2>
+          <p>Savannalar, o'rmonlar, cho'llar va daryolar — Afrikaning go'zal tabiiy muhitlari</p>
+        </div>
+        <a href="habitats.html" class="btn btn-outline btn-sm" data-i18n="view_all">Barchasini ko'rish</a>
+      </div>
+      <div class="habitat-grid">
+        <div class="habitat-card reveal">
+          <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="Savanna">
+          <div class="habitat-card-body">
+            <h3>Savannalar</h3>
+            <p>O'tloq va siyrak daraxtlar bilan qoplangan keng maydonlar. Afrika hayvonlarining eng ko'p yashash joyi.</p>
+            <div class="habitat-tags"><span>Sher</span><span>Zebra</span><span>Jirafa</span></div>
+          </div>
+        </div>
+        <div class="habitat-card reveal">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="Tropik o'rmon">
+          <div class="habitat-card-body">
+            <h3>Tropik o'rmonlar</h3>
+            <p>Zich o'rmonlar, yuqori namlik. Turli maymunlar, qushlar va yirik sutemizuvchilar yashaydi.</p>
+            <div class="habitat-tags"><span>Gorilla</span><span>Pavian</span><span>Leopard</span></div>
+          </div>
+        </div>
+        <div class="habitat-card reveal">
+          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600" alt="Cho'l">
+          <div class="habitat-card-body">
+            <h3>Cho'llar</h3>
+            <p>Sahroi Kabir va Kalahari — issiq, quruq iqlim. Maxsus moslashgan hayvonlar yashaydi.</p>
+            <div class="habitat-tags"><span>Meerkat</span><span>Tuyaqush</span><span>Ilonlar</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="container reveal">
+      <h2 style="margin-bottom:16px;">Oziq zanjirini <span style="color:var(--accent)">kashf eting</span></h2>
+      <p style="color:var(--text-muted);max-width:520px;margin:0 auto 28px;">Afrika ekotizimidagi oziq zanjiri qanday ishlashini interaktiv tarzda o'rganing.</p>
+      <a href="food-chain.html" class="btn btn-primary" data-i18n="hero_btn_foodchain">Oziq zanjiri</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">AFRICA WILD</a>
+          <p data-i18n="footer_desc">Afrika yovvoyi olami haqida professional ensiklopediya.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_nav">Navigatsiya</h4>
+          <ul>
+            <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+            <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+            <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+            <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_resources">Resurslar</h4>
+          <ul>
+            <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+            <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+            <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+            <li><a href="favorites.html" data-i18n="nav_favorites">Sevimlilar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_admin">Admin</h4>
+          <ul>
+            <li><a href="admin/login.html" data-i18n="admin_login">Admin kirish</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 AFRICA WILD. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/animals.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    (async () => {
+      await loadAnimals();
+      await loadCategories();
+      // Statistikalar
+      document.getElementById('statAnimals').textContent = allAnimals.length;
+      document.getElementById('statCats').textContent = allCategories.length;
+      document.getElementById('statRed').textContent = allAnimals.filter(a => ['CR','EN','VU'].includes(a.conservation)).length;
+
+      // Mashhur (birinchi 4)
+      renderAnimalsGrid('popularGrid', allAnimals.slice(0, 4));
+      // Noyob (EN/CR)
+      const rare = allAnimals.filter(a => ['CR','EN'].includes(a.conservation)).slice(0, 4);
+      renderAnimalsGrid('rareGrid', rare.length ? rare : allAnimals.slice(4, 8));
+    })();
+  </script>
+</body>
+</html>

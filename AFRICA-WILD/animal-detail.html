@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayvon — AFRICA WILD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect">
+          <option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option>
+        </select>
+        <button class="theme-btn" id="themeBtn">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="detailRoot"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">© 2025 AFRICA WILD</div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/animals.js"></script>
+  <script>
+    (async () => {
+      await loadAnimals();
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const a = getAnimalById(id);
+      const root = document.getElementById('detailRoot');
+      if (!a) {
+        root.innerHTML = `<div class="container" style="padding-top:140px;"><div class="empty-state"><div class="icon">❓</div><h3>Hayvon topilmadi</h3></div></div>`;
+        return;
+      }
+      const favs = getFavorites();
+      const isFav = favs.includes(a.id);
+      const statusClass = (a.conservation || 'lc').toLowerCase();
+      root.innerHTML = `
+        <section class="detail-hero">
+          <img src="${a.image}" alt="${a.name_uz}" onerror="this.src='https://via.placeholder.com/1200x600/1a3a15/c9a84c?text=${encodeURIComponent(a.name_uz)}'">
+          <div class="container detail-hero-content">
+            <span class="animal-badge ${statusClass}" style="position:relative;display:inline-block;margin-bottom:12px;">${a.conservation} — ${a.conservation_text}</span>
+            <h1>${a.name_uz}</h1>
+            <div class="scientific">${a.name_en} • ${a.scientific}</div>
+            <div style="margin-top:20px;">
+              <button class="btn btn-primary btn-sm" id="detailFavBtn">${isFav ? '❤️ ' + t('remove_fav') : '🤍 ' + t('add_fav')}</button>
+            </div>
+          </div>
+        </section>
+        <div class="container">
+          <div class="detail-grid">
+            <div>
+              <div class="detail-info-card reveal">
+                <h3>Ma'lumot</h3>
+                <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.7;">${a.description}</p>
+              </div>
+              <div class="detail-info-card reveal">
+                <h3 data-i18n="detail_facts">Qiziqarli faktlar</h3>
+                <ul class="facts-list">
+                  ${a.facts.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="detail-info-card reveal">
+                <h3>Asosiy ko'rsatkichlar</h3>
+                <div class="info-row"><span class="label" data-i18n="detail_region">Yashash hududi</span><span class="value">${a.region}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_lifespan">Umr davomiyligi</span><span class="value">${a.lifespan}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_length">Tana uzunligi</span><span class="value">${a.length}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_height">Balandligi</span><span class="value">${a.height}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_weight">Vazni</span><span class="value">${a.weight}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_speed">Maksimal tezligi</span><span class="value">${a.speed} km/soat</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_diet">Oziqlanish turi</span><span class="value">${a.diet}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_reproduction">Ko'payishi</span><span class="value">${a.reproduction}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_predators">Tabiiy dushmanlari</span><span class="value">${a.predators}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_conservation">Muhofaza maqomi</span><span class="value">${a.conservation} — ${a.conservation_text}</span></div>
+                <div class="info-row"><span class="label" data-i18n="detail_population">Populyatsiya</span><span class="value">${a.population}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailFavBtn').addEventListener('click', () => {
+        toggleFavorite(a.id);
+        const nowFav = getFavorites().includes(a.id);
+        document.getElementById('detailFavBtn').innerHTML = nowFav ? '❤️ ' + t('remove_fav') : '🤍 ' + t('add_fav');
+      });
+      initReveal();
+    })();
+  </script>
+</body>
+</html>

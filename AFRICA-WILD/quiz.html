@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test — AFRICA WILD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AFRICA WILD<span>WILDLIFE ENCYCLOPEDIA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="animals.html" data-i18n="nav_animals">Hayvonlar</a></li>
+          <li><a href="habitats.html" data-i18n="nav_habitats">Tabiiy muhit</a></li>
+          <li><a href="hunting.html" data-i18n="nav_hunting">Ov qilish</a></li>
+          <li><a href="speed-power.html" data-i18n="nav_speed">Tezlik va kuch</a></li>
+          <li><a href="red-list.html" data-i18n="nav_redlist">Qizil kitob</a></li>
+          <li><a href="food-chain.html" data-i18n="nav_foodchain">Oziq zanjiri</a></li>
+          <li><a href="quiz.html" data-i18n="nav_quiz">Test</a></li>
+          <li><a href="favorites.html"><span data-i18n="nav_favorites">Sevimlilar</span> <span class="fav-count">0</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="theme-btn" id="themeBtn">☀️</button>
+        <button class="hamburger" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:100px;padding-bottom:60px;">
+    <div class="section-header" style="justify-content:center;text-align:center;">
+      <div>
+        <h2 data-i18n="quiz_title">Bilimingizni <span>sinab ko'ring</span></h2>
+        <p data-i18n="quiz_desc">Afrika hayvonlari haqidagi testingizni boshlang</p>
+      </div>
+    </div>
+
+    <div class="quiz-container">
+      <div class="quiz-card">
+        <div id="quizStart">
+          <h3 style="margin-bottom:20px;">Savol sonini tanlang</h3>
+          <div class="quiz-start-options">
+            <button class="btn btn-primary" id="quizStart10">10 savol</button>
+            <button class="btn btn-primary" id="quizStart20">20 savol</button>
+            <button class="btn btn-primary" id="quizStart30">30 savol</button>
+          </div>
+        </div>
+        <div id="quizPlay" style="display:none;">
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar" style="width:0%"></div></div>
+          <span class="quiz-question-num" id="quizQNum">1 / 10</span>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <button class="btn btn-primary" id="quizNextBtn" style="display:none;margin:0 auto;">Keyingi</button>
+        </div>
+        <div class="quiz-result" id="quizResult">
+          <h3 style="margin-bottom:16px;">Test natijasi</h3>
+          <div class="quiz-score" id="quizScoreVal">0 / 10</div>
+          <div class="quiz-score-label" id="quizScorePct">0%</div>
+          <p id="quizScoreMsg" style="margin-bottom:20px;"></p>
+          <button class="btn btn-primary" id="quizRestartBtn">Qayta ishlash</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom">© 2025 AFRICA WILD</div></div></footer>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/quiz.js"></script>
+  <script>
+    (async () => {
+      await loadQuiz();
+      initQuiz();
+    })();
+  </script>
+</body>
+</html>

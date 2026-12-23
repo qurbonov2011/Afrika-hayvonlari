@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testlar boshqaruvi — AFRICA WILD Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="../index.html" class="logo">AFRICA WILD<span>ADMIN PANEL</span></a>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="animals.html">🦁 Hayvonlar</a></li>
+        <li><a href="categories.html">📂 Kategoriyalar</a></li>
+        <li><a href="articles.html">📝 Maqolalar</a></li>
+        <li><a href="quiz.html" class="active">❓ Testlar</a></li>
+        <li><a href="settings.html">⚙️ Sozlamalar</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Chiqish</a></li>
+      </ul>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Test savollari</h1>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="addQBtn">+ Yangi savol</button>
+          <button class="hamburger" id="adminMenuBtn">☰</button>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Savol</th><th>To'g'ri javob</th><th>Amallar</th></tr></thead>
+        <tbody id="quizTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="qModal">
+    <div class="modal">
+      <h2 id="qModalTitle">Yangi savol</h2>
+      <form id="qForm">
+        <input type="hidden" id="qId">
+        <div class="form-group"><label>Savol</label><input type="text" id="qText" required></div>
+        <div class="form-group"><label>1-variant</label><input type="text" id="qOpt1" required></div>
+        <div class="form-group"><label>2-variant</label><input type="text" id="qOpt2" required></div>
+        <div class="form-group"><label>3-variant</label><input type="text" id="qOpt3" required></div>
+        <div class="form-group"><label>4-variant</label><input type="text" id="qOpt4" required></div>
+        <div class="form-group"><label>To'g'ri javob (0-3)</label>
+          <select id="qCorrect"><option value="0">1-variant</option><option value="1">2-variant</option><option value="2">3-variant</option><option value="3">4-variant</option></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="cancelQ">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    requireAdmin();
+    async function init() {
+      try {
+        const res = await fetch('../data/quiz.json');
+        const data = await res.json();
+        if (!localStorage.getItem('aw_quiz')) localStorage.setItem('aw_quiz', JSON.stringify(data));
+      } catch (e) {}
+      render();
+    }
+    function getQ() { return JSON.parse(localStorage.getItem('aw_quiz') || '[]'); }
+    function saveQ(list) { localStorage.setItem('aw_quiz', JSON.stringify(list)); }
+
+    function render() {
+      const list = getQ();
+      document.getElementById('quizTable').innerHTML = list.map(q => `
+        <tr>
+          <td>${q.id}</td>
+          <td>${q.question}</td>
+          <td>${q.options[q.correct]}</td>
+          <td>
+            <div class="table-actions">
+              <button class="icon-btn" data-edit="${q.id}">✏️</button>
+              <button class="icon-btn danger" data-del="${q.id}">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => openModal(btn.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        if (confirm('O\'chirishni tasdiqlaysizmi?')) {
+          saveQ(getQ().filter(q => q.id !== parseInt(btn.dataset.del)));
+          render();
+          showToast(t('toast_deleted'));
+        }
+      }));
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById('qModal');
+      if (id) {
+        const q = getQ().find(x => x.id === parseInt(id));
+        document.getElementById('qModalTitle').textContent = 'Tahrirlash';
+        document.getElementById('qId').value = q.id;
+        document.getElementById('qText').value = q.question;
+        q.options.forEach((o, i) => document.getElementById('qOpt' + (i + 1)).value = o);
+        document.getElementById('qCorrect').value = q.correct;
+      } else {
+        document.getElementById('qModalTitle').textContent = 'Yangi savol';
+        document.getElementById('qForm').reset();
+        document.getElementById('qId').value = '';
+      }
+      modal.classList.add('show');
+    }
+
+    document.getElementById('addQBtn').addEventListener('click', () => openModal(null));
+    document.getElementById('cancelQ').addEventListener('click', () => document.getElementById('qModal').classList.remove('show'));
+    document.getElementById('qForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('qId').value;
+      const list = getQ();
+      const data = {
+        id: id ? parseInt(id) : (list.length ? Math.max(...list.map(x => x.id)) + 1 : 1),
+        question: document.getElementById('qText').value,
+        options: [document.getElementById('qOpt1').value, document.getElementById('qOpt2').value, document.getElementById('qOpt3').value, document.getElementById('qOpt4').value],
+        correct: parseInt(document.getElementById('qCorrect').value)
+      };
+      if (id) {
+        const idx = list.findIndex(q => q.id === parseInt(id));
+        if (idx > -1) list[idx] = data;
+      } else list.push(data);
+      saveQ(list);
+      document.getElementById('qModal').classList.remove('show');
+      render();
+      showToast(t('toast_saved'));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); adminLogout(); });
+    document.getElementById('adminMenuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    init();
+  </script>
+</body>
+</html>
